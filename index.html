@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Journey Through Time 🕰️</title>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lobster&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<audio id="introMusic" loop></audio>
+<audio id="bgMusic" loop></audio>
+
+<!-- ===== SCREEN 0: NAME + DATE ENTRY ===== -->
+<section id="screen-entry" class="screen active">
+  <div id="entryParticles" class="particle-field"></div>
+
+  <!-- Haunted haveli backdrop -->
+  <svg class="haunted-haveli" viewBox="0 0 800 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <!-- glowing moon -->
+    <circle class="hh-moon" cx="620" cy="80" r="52"/>
+    <circle cx="600" cy="70" r="52" fill="#0a0014" opacity="0.35"/>
+    <!-- bat -->
+    <path class="hh-bat" d="M120 70 q12 -14 24 0 q6 -10 14 -4 q-6 6 -10 4 q-8 8 -14 2 q-6 6 -14 -2 q-4 2 -10 -4 q8 -6 14 4 q12 -14 0 0 Z" transform="translate(0,0)"/>
+    <!-- mansion silhouette -->
+    <g class="hh-house">
+      <!-- main body -->
+      <rect x="250" y="180" width="300" height="180"/>
+      <!-- left tower -->
+      <rect x="200" y="140" width="70" height="220"/>
+      <polygon points="200,140 235,80 270,140"/>
+      <!-- right tower -->
+      <rect x="530" y="140" width="70" height="220"/>
+      <polygon points="530,140 565,80 600,140"/>
+      <!-- central peaked roof -->
+      <polygon points="250,180 400,110 550,180"/>
+      <!-- spires -->
+      <polygon points="235,80 231,55 239,55"/>
+      <polygon points="565,80 561,55 569,55"/>
+      <polygon points="400,110 396,78 404,78"/>
+      <!-- door -->
+      <path d="M375 360 v-70 a25 25 0 0 1 50 0 v70 Z" fill="#1a0d00"/>
+      <!-- fence -->
+      <g class="hh-fence">
+        <rect x="140" y="320" width="8" height="40"/>
+        <rect x="170" y="320" width="8" height="40"/>
+        <rect x="622" y="320" width="8" height="40"/>
+        <rect x="652" y="320" width="8" height="40"/>
+      </g>
+    </g>
+    <!-- glowing windows -->
+    <g class="hh-windows">
+      <rect x="218" y="180" width="34" height="44" rx="3"/>
+      <rect x="548" y="180" width="34" height="44" rx="3"/>
+      <rect x="290" y="220" width="36" height="46" rx="3"/>
+      <rect x="474" y="220" width="36" height="46" rx="3"/>
+      <circle cx="400" cy="160" r="16"/>
+    </g>
+  </svg>
+
+  <div class="entry-card glass-card">
+    <div class="portal-wrap">
+      <div class="portal-ring pr1"></div>
+      <div class="portal-ring pr2"></div>
+      <div class="portal-ring pr3"></div>
+      <div class="portal-core">💀</div>
+    </div>
+    <p class="entry-sub">Enter your name</p>
+
+    <div class="form-group">
+      <label for="nameInput">Your name</label>
+      <input type="text" id="nameInput" placeholder="Your name" maxlength="30" autocomplete="off"/>
+    </div>
+
+    <button id="startJourney" class="btn-primary">
+      <span>Next</span>
+      <span class="btn-icon">➡️</span>
+    </button>
+    <p class="entry-error" id="entryError"></p>
+  </div>
+</section>
+
+<!-- ===== SCREEN 0.5: SCARY "ARE YOU READY?" COUNTDOWN ===== -->
+<section id="screen-ready" class="screen">
+  <div class="ready-spooks" id="readySpooks"></div>
+  <div class="ready-scene">
+    <div class="ready-icon" id="readyIcon">💀</div>
+    <h1 class="ready-text" id="readyText">Are you ready?</h1>
+    <div class="ready-count" id="readyCount"></div>
+  </div>
+</section>
+
+<!-- ===== SCREEN 1: CLOCK JOURNEY ===== -->
+<section id="screen-clock" class="screen">
+  <div id="clockStars" class="star-field"></div>
+  <div class="ready-spooks" id="clockSpooks"></div>
+
+  <!-- Haunted haveli backdrop (same as entry) -->
+  <svg class="haunted-haveli" viewBox="0 0 800 360" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <circle class="hh-moon" cx="620" cy="80" r="52"/>
+    <circle cx="600" cy="70" r="52" fill="#0a0014" opacity="0.35"/>
+    <path class="hh-bat" d="M120 70 q12 -14 24 0 q6 -10 14 -4 q-6 6 -10 4 q-8 8 -14 2 q-6 6 -14 -2 q-4 2 -10 -4 q8 -6 14 4 q12 -14 0 0 Z"/>
+    <g class="hh-house">
+      <rect x="250" y="180" width="300" height="180"/>
+      <rect x="200" y="140" width="70" height="220"/>
+      <polygon points="200,140 235,80 270,140"/>
+      <rect x="530" y="140" width="70" height="220"/>
+      <polygon points="530,140 565,80 600,140"/>
+      <polygon points="250,180 400,110 550,180"/>
+      <polygon points="235,80 231,55 239,55"/>
+      <polygon points="565,80 561,55 569,55"/>
+      <polygon points="400,110 396,78 404,78"/>
+      <path d="M375 360 v-70 a25 25 0 0 1 50 0 v70 Z" fill="#1a0d00"/>
+      <g class="hh-fence">
+        <rect x="140" y="320" width="8" height="40"/>
+        <rect x="170" y="320" width="8" height="40"/>
+        <rect x="622" y="320" width="8" height="40"/>
+        <rect x="652" y="320" width="8" height="40"/>
+      </g>
+    </g>
+    <g class="hh-windows">
+      <rect x="218" y="180" width="34" height="44" rx="3"/>
+      <rect x="548" y="180" width="34" height="44" rx="3"/>
+      <rect x="290" y="220" width="36" height="46" rx="3"/>
+      <rect x="474" y="220" width="36" height="46" rx="3"/>
+      <circle cx="400" cy="160" r="16"/>
+    </g>
+  </svg>
+
+  <div class="clock-scene">
+    <p class="clock-subtitle" id="clockSubtitle">Calculating your journey…</p>
+    <h2 class="clock-title" id="clockTitle">Traveling Through Time</h2>
+
+    <div class="clock-outer">
+      <div class="clock-glow-ring"></div>
+      <svg id="clockSvg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="faceGrad" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#2a0e4d"/>
+            <stop offset="100%" stop-color="#0a0218"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="100" cy="100" r="95" fill="url(#faceGrad)" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <g id="hourMarks"></g>
+        <g id="hourNums"></g>
+        <line id="hourHand"   x1="100" y1="100" x2="100" y2="48"  stroke="#ffd700" stroke-width="5"   stroke-linecap="round" filter="url(#glow)"/>
+        <line id="minuteHand" x1="100" y1="108" x2="100" y2="34"  stroke="#ff4d8d" stroke-width="3.5" stroke-linecap="round" filter="url(#glow)"/>
+        <line id="secondHand" x1="100" y1="118" x2="100" y2="26"  stroke="#4dffb3" stroke-width="1.5" stroke-linecap="round" filter="url(#glow)"/>
+        <circle cx="100" cy="100" r="6" fill="#fff" filter="url(#glow)"/>
+        <circle cx="100" cy="100" r="3" fill="#ffd700"/>
+      </svg>
+      <div class="clock-date-badge" id="clockDateBadge">— — —</div>
+    </div>
+
+    <div class="time-trail" id="timeTrail">
+      <span class="trail-dot"></span><span class="trail-dot"></span>
+      <span class="trail-dot"></span><span class="trail-dot"></span>
+      <span class="trail-dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SCREEN 2a: TODAY ===== -->
+<section id="screen-today" class="screen wish-screen">
+  <canvas class="confetti-cv" id="cvToday"></canvas>
+
+  <div class="balloons-wrap">
+    <div class="bal" style="--bc:#ff4d8d;--bl:7%;--bd:0s;--bs:55px"></div>
+    <div class="bal" style="--bc:#ffd700;--bl:20%;--bd:2.2s;--bs:48px"></div>
+    <div class="bal" style="--bc:#4d9fff;--bl:38%;--bd:4s;--bs:60px"></div>
+    <div class="bal" style="--bc:#a14dff;--bl:56%;--bd:1.3s;--bs:52px"></div>
+    <div class="bal" style="--bc:#ff7c4d;--bl:72%;--bd:3.5s;--bs:58px"></div>
+    <div class="bal" style="--bc:#4dffb3;--bl:87%;--bd:5s;--bs:50px"></div>
+  </div>
+
+  <div class="wish-body">
+    <div class="screen-flash" id="screenFlash"></div>
+
+    <div class="heading-wrap">
+      <h1 class="wish-h1 rainbow-text" id="todayH1">🎉 Happy Birthday!</h1>
+      <h2 class="wish-name" id="todayName"></h2>
+    </div>
+    <p class="wish-tagline">Today the whole universe celebrates YOU 💫</p>
+
+    <div class="cake-section">
+      <div class="birthday-cake" id="bCake">
+        <div class="bc-plate"></div>
+        <div class="bc-l bc-l1"></div>
+        <div class="bc-l bc-l2"></div>
+        <div class="bc-l bc-l3"></div>
+        <div class="bc-drip"></div>
+        <div class="bc-topper">🎂</div>
+        <div class="bc-candles">
+          <div class="bc-candle c1"><div class="bc-flame"></div></div>
+          <div class="bc-candle c2"><div class="bc-flame"></div></div>
+          <div class="bc-candle c3"><div class="bc-flame"></div></div>
+        </div>
+        <div class="bc-label">Happy Birthday!</div>
+      </div>
+      <p class="interaction-hint">🌬️ Click each candle to make a wish!</p>
+      <div class="wish-counter" id="wishCounter">0 / 3 wishes made</div>
+    </div>
+
+    <div class="wish-cards">
+      <div class="wc" style="--wi:0"><span class="wc-emoji">🌟</span><h3>You're a Star</h3><p>The world shines brighter because you're in it.</p></div>
+      <div class="wc" style="--wi:1"><span class="wc-emoji">🎁</span><h3>All the Joy</h3><p>May this year bring everything your heart desires.</p></div>
+      <div class="wc" style="--wi:2"><span class="wc-emoji">💖</span><h3>So Loved</h3><p>You are cherished more than words can say.</p></div>
+      <div class="wc" style="--wi:3"><span class="wc-emoji">🚀</span><h3>Dream Big</h3><p>This is YOUR year — go conquer the world!</p></div>
+    </div>
+
+    <div class="handwritten-wrap">
+      <div class="hw-paper">
+        <div class="hw-lines"></div>
+        <p class="hw-text" id="hwToday"></p>
+        <p class="hw-sig">— With all my love ❤️</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="float-hearts" aria-hidden="true">
+    <span>❤</span><span>💖</span><span>💕</span><span>💗</span>
+    <span>💘</span><span>❤</span><span>💖</span><span>💕</span>
+  </div>
+</section>
+
+<!-- ===== SCREEN 2b: BELATED ===== -->
+<section id="screen-belated" class="screen wish-screen">
+  <canvas class="confetti-cv" id="cvBelated"></canvas>
+
+  <div class="wish-body">
+    <div class="rewind-stamp" id="rewindStamp">⏪ REWIND</div>
+
+    <div class="heading-wrap">
+      <h1 class="wish-h1 purple-text">💗 Happy Belated Birthday!</h1>
+      <h2 class="wish-name" id="belatedName"></h2>
+    </div>
+    <p class="wish-tagline">I may be late, but my wishes are just as special 💌</p>
+
+    <div class="polaroid-section">
+      <div class="polaroid" style="--pr:-8deg;--pt:0px;--pl:0px;--pd:.1s">
+        <div class="pol-img">🎂</div><p>Your Special Day</p>
+      </div>
+      <div class="polaroid" style="--pr:5deg;--pt:20px;--pl:20px;--pd:.25s">
+        <div class="pol-img">🎉</div><p>Pure Celebration</p>
+      </div>
+      <div class="polaroid" style="--pr:-3deg;--pt:10px;--pl:40px;--pd:.4s">
+        <div class="pol-img">🌸</div><p>Beautiful Moments</p>
+      </div>
+      <div class="polaroid" style="--pr:7deg;--pt:5px;--pl:60px;--pd:.55s">
+        <div class="pol-img">✨</div><p>Memories Forever</p>
+      </div>
+    </div>
+
+    <div class="late-gift-section">
+      <div class="late-gift" id="lateGift">
+        <div class="lg-lid" id="lgLid"></div>
+        <div class="lg-body">
+          <div class="lg-ribbon-v"></div>
+          <div class="lg-ribbon-h"></div>
+          <div class="lg-bow"></div>
+          <div class="lg-contents" id="lgContents">
+            <span>💝</span>
+            <p>Late but loaded<br>with love for you!</p>
+          </div>
+        </div>
+      </div>
+      <p class="interaction-hint">🎁 Click to open your belated gift!</p>
+    </div>
+
+    <div class="wish-cards">
+      <div class="wc" style="--wi:0"><span class="wc-emoji">⏰</span><h3>Late, Not Less</h3><p>The wish took the scenic route — it's still warm.</p></div>
+      <div class="wc" style="--wi:1"><span class="wc-emoji">🌷</span><h3>Still Your Day</h3><p>Every day you exist deserves to be celebrated.</p></div>
+      <div class="wc" style="--wi:2"><span class="wc-emoji">🤗</span><h3>Big Virtual Hug</h3><p>Consider this a hug that got stuck in traffic!</p></div>
+      <div class="wc" style="--wi:3"><span class="wc-emoji">💌</span><h3>From the Heart</h3><p>Better late than never — with extra love packed in.</p></div>
+    </div>
+
+    <div class="handwritten-wrap">
+      <div class="hw-paper">
+        <div class="hw-lines"></div>
+        <p class="hw-text" id="hwBelated"></p>
+        <p class="hw-sig">— Yours (always, just slightly late) 💕</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="float-hearts" aria-hidden="true">
+    <span>❤</span><span>💖</span><span>💕</span><span>💗</span>
+    <span>💘</span><span>❤</span><span>💖</span><span>💕</span>
+  </div>
+</section>
+
+<!-- ===== SCREEN 2c: ADVANCE ===== -->
+<section id="screen-advance" class="screen wish-screen">
+  <canvas class="confetti-cv" id="cvAdvance"></canvas>
+  <div class="advance-stars" id="advanceStars"></div>
+
+  <div class="wish-body">
+    <div class="ff-stamp" id="ffStamp">⏩ FAST FORWARD</div>
+
+    <div class="heading-wrap">
+      <h1 class="wish-h1 gold-text">🌟 Happy Birthday in Advance!</h1>
+      <h2 class="wish-name" id="advanceName"></h2>
+    </div>
+    <p class="wish-tagline">Your special day is almost here — I couldn't wait! ✨</p>
+
+    <div class="countdown-section">
+      <p class="cd-title">⏳ Your birthday arrives in…</p>
+      <div class="countdown-dials">
+        <div class="cd-dial"><div class="cd-num" id="cdDays">00</div><span>Days</span></div>
+        <div class="cd-colon">:</div>
+        <div class="cd-dial"><div class="cd-num" id="cdHours">00</div><span>Hours</span></div>
+        <div class="cd-colon">:</div>
+        <div class="cd-dial"><div class="cd-num" id="cdMins">00</div><span>Mins</span></div>
+        <div class="cd-colon">:</div>
+        <div class="cd-dial"><div class="cd-num" id="cdSecs">00</div><span>Secs</span></div>
+      </div>
+    </div>
+
+    <!-- Cute girl — outside the fading section so always visible -->
+    <div class="gift-girl" id="giftGirl">
+      <div class="girl-halo"></div>
+      <div class="girl-emoji" id="girlEmoji">🥰</div>
+      <span class="girl-spark gs1">✨</span>
+      <span class="girl-spark gs2">⭐</span>
+      <span class="girl-spark gs3">💫</span>
+      <span class="girl-spark gs4">🌟</span>
+    </div>
+
+    <div class="locked-gift-section">
+      <div class="locked-gift" id="lockedGift">
+        <div class="gift-lock" id="giftLock">🔒</div>
+        <div class="adv-gift-box">
+          <!-- Shimmer layer -->
+          <div class="adv-box-shimmer"></div>
+          <div class="adv-ribbon-v"></div>
+          <div class="adv-ribbon-h"></div>
+          <div class="adv-bow"></div>
+          <!-- Inner floating stars -->
+          <span class="adv-inner-star ais1">⭐</span>
+          <span class="adv-inner-star ais2">✨</span>
+          <span class="adv-inner-star ais3">💫</span>
+          <div class="adv-locked-msg" id="advLockedMsg">
+            <p>A magical surprise is<br>waiting for your special day!</p>
+          </div>
+          <div class="adv-open-msg" id="advOpenMsg" style="display:none">
+            <p>You peeked! 🤩<br>You're absolutely amazing!</p>
+          </div>
+        </div>
+        <div class="firework-sparks">
+          <span class="fws" style="--fa:0deg;--fd:0s">✨</span>
+          <span class="fws" style="--fa:60deg;--fd:.12s">🌟</span>
+          <span class="fws" style="--fa:120deg;--fd:.24s">💫</span>
+          <span class="fws" style="--fa:180deg;--fd:.36s">⭐</span>
+          <span class="fws" style="--fa:240deg;--fd:.48s">✨</span>
+          <span class="fws" style="--fa:300deg;--fd:.60s">🌸</span>
+        </div>
+      </div>
+      <p class="interaction-hint">🔓 Click to peek at your surprise early!</p>
+    </div>
+
+    <div class="wish-cards">
+      <div class="wc" style="--wi:0"><span class="wc-emoji">🌠</span><h3>A Star Is Born</h3><p>The world is counting down to celebrate you!</p></div>
+      <div class="wc" style="--wi:1"><span class="wc-emoji">🎆</span><h3>Fireworks Ready</h3><p>The universe has big plans for your special day.</p></div>
+      <div class="wc" style="--wi:2"><span class="wc-emoji">🍰</span><h3>Cake Reserved</h3><p>The most delicious one — reserved just for you!</p></div>
+      <div class="wc" style="--wi:3"><span class="wc-emoji">🥂</span><h3>Cheers Early!</h3><p>I'm raising a glass early — you're that special!</p></div>
+    </div>
+
+    <div class="handwritten-wrap">
+      <div class="hw-paper">
+        <div class="hw-lines"></div>
+        <p class="hw-text" id="hwAdvance"></p>
+        <p class="hw-sig">— Counting down with you ⭐</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="float-hearts" aria-hidden="true">
+    <span>❤</span><span>💖</span><span>💕</span><span>💗</span>
+    <span>💘</span><span>❤</span><span>💖</span><span>💕</span>
+  </div>
+</section>
+
+<!-- ===== GIFT POPUP MODAL ===== -->
+<div id="giftPopupOverlay" class="gpo">
+  <canvas id="popupCv"  class="popup-cv"></canvas>
+  <canvas id="petalCv"  class="popup-cv"></canvas>
+
+  <!-- Gift box: appears centered on screen, opens, then hands off to the card -->
+  <div class="gp-box-wrap" id="gpBoxWrap">
+    <div class="gp-lid" id="gpLid"><div class="gp-bow-top"></div></div>
+    <div class="gp-body"><div class="gp-rv"></div><div class="gp-rh"></div></div>
+    <div class="gp-lock" id="gpLock">🔒</div>
+  </div>
+
+  <div class="gp-card" id="gpCard">
+    <button class="gp-x" id="gpClose" aria-label="Close">×</button>
+
+    <!-- Interactive wish orbs -->
+    <div class="bouquet-wrap" id="bouquetWrap">
+
+      <p class="bq-instruction">👆 Tap each glowing orb to reveal a wish</p>
+
+      <div class="bouquet-stage" id="bouquetStage">
+
+        <!-- 3 glowing wish orbs -->
+        <div class="orb-field bouquet-svg" id="orbField">
+          <div class="wish-orb rose-grp" id="rg0" data-idx="0">
+            <div class="orb-aura" style="--oc:rgba(233,30,99,.55)"></div>
+            <div class="orb-sphere orb-pink">
+              <span class="orb-emoji">🌸</span>
+              <div class="orb-shine"></div>
+            </div>
+            <div class="orb-ring-el rose-ring"></div>
+          </div>
+
+          <div class="wish-orb wish-orb--lg rose-grp" id="rg1" data-idx="1">
+            <div class="orb-aura" style="--oc:rgba(156,39,176,.6)"></div>
+            <div class="orb-sphere orb-purple">
+              <span class="orb-emoji">💖</span>
+              <div class="orb-shine"></div>
+            </div>
+            <div class="orb-ring-el rose-ring"></div>
+          </div>
+
+          <div class="wish-orb rose-grp" id="rg2" data-idx="2">
+            <div class="orb-aura" style="--oc:rgba(255,193,7,.55)"></div>
+            <div class="orb-sphere orb-gold">
+              <span class="orb-emoji">✨</span>
+              <div class="orb-shine"></div>
+            </div>
+            <div class="orb-ring-el rose-ring"></div>
+          </div>
+        </div>
+
+        <!-- Orbiting sparkles -->
+        <div class="bq-sparks">
+          <span class="bqs" style="--ba:0deg;--br:80px;--bs:0s">✨</span>
+          <span class="bqs" style="--ba:60deg;--br:92px;--bs:.3s">🌟</span>
+          <span class="bqs" style="--ba:120deg;--br:85px;--bs:.6s">💫</span>
+          <span class="bqs" style="--ba:180deg;--br:90px;--bs:.9s">⭐</span>
+          <span class="bqs" style="--ba:240deg;--br:82px;--bs:1.2s">✨</span>
+          <span class="bqs" style="--ba:300deg;--br:88px;--bs:1.5s">🌟</span>
+        </div>
+      </div>
+
+      <!-- Single wish panel — fills in when an orb is tapped -->
+      <div class="wish-display" id="wishDisplay">
+        <span class="wd-emoji" id="wdEmoji">💫</span>
+        <strong class="wd-title" id="wdTitle">Your wish appears here</strong>
+        <p class="wd-text" id="wdText">Tap any orb above to reveal it.</p>
+      </div>
+
+      <!-- Orb progress -->
+      <div class="bloom-progress" id="bloomProgress">
+        <span class="bp-rose bp0" title="Orb 1">🔮</span>
+        <span class="bp-rose bp1" title="Orb 2">🔮</span>
+        <span class="bp-rose bp2" title="Orb 3">🔮</span>
+      </div>
+      <p class="bloom-hint" id="bloomHint">0 of 3 wishes revealed</p>
+
+      <!-- Shake button -->
+      <button class="shake-btn" id="shakeBtn">✨ Shake the Magic!</button>
+    </div>
+
+    <!-- Final message (after all 3 roses bloomed) -->
+    <div class="gp-msg" id="gpMsg">
+      <div class="gp-msg-glow"></div>
+      <h3>✨ All Wishes Released for You!</h3>
+      <p>No matter when this message reaches you,<br>my wishes are always on time ❤️</p>
+      <button class="gp-close-btn" id="gpCloseBtn">Thank you! 💝</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
